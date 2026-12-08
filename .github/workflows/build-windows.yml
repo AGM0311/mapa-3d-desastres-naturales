@@ -1,0 +1,41 @@
+name: build-windows-exe
+
+# Genera ATLAS.exe en un runner de Windows y lo sube como artefacto.
+# Para lanzarlo manualmente: pestaña "Actions" -> "build-windows-exe" -> "Run workflow".
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar PyInstaller
+        run: pip install pyinstaller
+
+      - name: Compilar ATLAS.exe
+        run: >
+          pyinstaller --onefile --name ATLAS --noconfirm --clean
+          --add-data "index.html;."
+          --add-data "style.css;."
+          --add-data "js;js"
+          --add-data "data;data"
+          --add-data "libs;libs"
+          servir.py
+
+      - name: Subir ATLAS.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: ATLAS-windows
+          path: dist/ATLAS.exe

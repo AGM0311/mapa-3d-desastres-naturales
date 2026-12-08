@@ -1,0 +1,10 @@
+{
+  "name": "atlas-desastres-naturales",
+  "private": true,
+  "type": "module",
+  "description": "ATLAS: aplicación web de desastres naturales (EM-DAT + fuentes nacionales de México).",
+  "scripts": {
+    "test": "node tests/pruebas.mjs",
+    "servir": "python3 servir.py"
+  }
+}

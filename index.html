@@ -1,0 +1,66 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS | Desastres naturales del mundo</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=10"></head><body>
+<header><div class="brand"><strong>ATLAS</strong><span>Desastres naturales del mundo y México</span></div><div class="toolbar"><label class="label" for="countrySelect">País</label><select id="countrySelect" aria-label="Buscar o elegir país"><option value="">Buscar país…</option></select><span class="label">Vista</span><div class="switch"><button id="view3d" class="active">Globo 3D</button><button id="view2d">Mapa 2D</button></div><span class="label">Periodo</span><select id="from" aria-label="Año inicial"></select><span class="dash">—</span><select id="to" aria-label="Año final"></select><button id="gotoMexico" title="Centrar en México y ver sus estados">México</button><button id="reset" title="Volver a la vista mundial">Restablecer</button><button id="panelToggle" aria-label="Mostrar u ocultar panel">Panel</button><button id="exportCsv" title="Descargar los datos filtrados en CSV">CSV</button><button id="helpButton" title="Cómo usar ATLAS" aria-label="Abrir guía rápida">?</button></div></header>
+<main><section id="maparea"><div id="countryHint" class="country-hint" aria-live="polite">Selecciona un país en el mapa</div><div id="onboarding" class="onboarding"><b>¿Por dónde empiezo?</b><span>1) Elige un país en el mapa o en “Buscar país”. 2) Ajusta el periodo y el tipo. 3) Abre “Ver información detallada” para ver todos los indicadores.</span><button type="button" id="onboardingClose" aria-label="Cerrar guía rápida">×</button></div><div id="globe"></div><div id="map2d" hidden></div><div id="mapLegend" class="map-legend" aria-label="Leyenda del color"><b id="legendMetric">Colorea por desastres registrados</b><div class="gradient"></div><div class="legend-extremos"><span id="legendMin">menor</span><span id="legendMax">mayor</span></div><small>Gris claro = sin dato</small></div><div id="countryPopup" class="country-popup" hidden aria-live="polite"></div><div class="mapactions"><button id="zoomIn" title="Acercar">+</button><button id="zoomOut" title="Alejar">−</button></div><div class="mapnote">Arrastra para girar · Rueda para acercar · Selecciona un país</div></section>
+
+<aside id="panel"><div class="panelhead"><div><div class="eyebrow">EXPLORACIÓN GEOGRÁFICA</div><h1 id="country">Panorama mundial</h1><p id="subtitle">Resumen de desastres registrados</p></div><button id="closePanel" aria-label="Cerrar panel">×</button></div><div class="metrics" aria-live="polite">
+  <div><small>Desastres EM-DAT</small><b id="events">—</b><small class="coverage" id="eventsCov"></small></div>
+  <div><small>Fallecimientos reportados</small><b id="deaths">—</b><small class="coverage" id="deathsCov"></small></div>
+  <div><small>Afectados acumulados</small><b id="affected">—</b><small class="coverage" id="affectedCov"></small></div>
+  <div><small>Daños (USD ajustados a 2025)</small><b id="damage">—</b><small class="coverage" id="damageCov"></small></div>
+</div>
+<p class="hint" id="coverageNote">Cobertura: eventos con valor informado sobre el total del filtro activo. Los daños están ajustados por inflación a 2025; los afectados son una suma acumulada de eventos.</p>
+<div id="general">
+  <h2>Información del país</h2>
+  <dl>
+    <dt>Población</dt><dd id="population">—</dd>
+    <dt>PIB</dt><dd id="gdp">—</dd>
+    <dt>Superficie (km²)</dt><dd id="area">—</dd>
+  </dl>
+  <p id="years" class="hint"></p>
+</div>
+<section id="impactBlock" hidden aria-live="polite">
+  <h2>Indicadores de impacto <span class="hint">(filtro activo)</span></h2>
+  <dl class="impact">
+    <dt>Fallecimientos por 100 mil hab.</dt><dd id="deathRate">—</dd>
+    <dt>Afectados por 100 mil hab.</dt><dd id="affectedRate">—</dd>
+    <dt>Daños como % del PIB</dt><dd id="damageGdp">—</dd>
+    <dt>Tiempo promedio de respuesta</dt><dd>Sin dato (no disponible en EM-DAT)</dd>
+  </dl>
+  <p class="hint" id="impactNote"></p>
+</section>
+
+<section id="rankingBlock"><div class="charthead"><h2>Ranking de impacto</h2><select id="rankingMetric" aria-label="Métrica del ranking"></select></div><p id="rankingPosition" class="hint" aria-live="polite"></p><ol id="rankingList" class="ranking"></ol><p class="hint">El ranking usa solo los valores informados. Los países con mejor capacidad de reporte pueden aparecer arriba.</p></section>
+
+<section id="mexicoBlock" hidden><h2>México · fuentes nacionales</h2><div class="mxstate-picker"><label for="mxStateSelect">Ver datos por estado</label><select id="mxStateSelect"><option value="">Elige un estado…</option></select></div><p id="mxFocus" class="hint"></p><div id="mxMetrics" class="metrics mxmetrics"></div><div id="mxBars" class="bars"></div><div id="mxStatesBars" class="bars"></div></section>
+
+<h2>Desastres EM-DAT por tipo</h2><div id="typesChart" class="bars"></div><button id="typesToggle" class="linkbtn" type="button" hidden aria-expanded="false"></button>
+<div class="charthead">
+  <h2>Evolución anual (EM-DAT)</h2>
+  <select id="trendMetric" aria-label="Métrica de la evolución anual">
+    <option value="events">Eventos</option>
+    <option value="deaths">Fallecimientos</option>
+    <option value="affected">Afectados</option>
+    <option value="damageK">Daños (miles de millones USD 2025)</option>
+  </select>
+</div>
+<svg id="trend" viewBox="0 0 340 130" role="img" aria-label="Gráfica de eventos por año"></svg>
+<p class="hint" id="trendNote">Número de eventos registrados por año en el filtro activo.</p>
+<p class="hint">Fuente: dataset procesado del proyecto. Las cifras de impacto suman registros con valores informados; no representan necesariamente totales exhaustivos. La cobertura de cada métrica se indica en las tarjetas superiores.</p></aside>
+
+<details id="filters"><summary>Filtros, colores y capas <span class="filter-arrow">▾</span></summary><div class="filter-content"><div class="filter-sep">Filtros</div><label for="type">Tipo de desastre (EM-DAT)</label><select id="type"><option value="">Todos los tipos</option></select><label for="region">Región</label><select id="region"><option value="">Todas las regiones</option></select><label for="metric">Colorea los países por</label><select id="metric"><option value="events">Número de desastres</option><option value="deaths">Fallecimientos reportados</option><option value="affected">Afectados acumulados</option><option value="damageK">Daños (USD ajustados a 2025)</option></select><label for="metricHeight">Resalta además por (altura en 3D o borde en 2D)</label><select id="metricHeight"><option value="">Sin segunda variable</option><option value="deaths">Fallecimientos reportados</option><option value="affected" selected>Afectados acumulados</option><option value="damageK">Daños (USD ajustados a 2025)</option></select>
+
+<div class="filter-sep">Capas generales</div><label class="check" style="--c:#4e7292"><input type="checkbox" id="statesLayer" checked><i class="dot"></i>Límites estatales del país</label><label class="check" style="--c:#16a085"><input type="checkbox" id="sismosGlobalLayer"><i class="dot"></i>Sismos globales USGS (M ≥ 6)</label><label class="check highlight" style="--c:#8e44ad"><input type="checkbox" id="highlightCountry" checked><i class="dot"></i>Resaltar solo el país seleccionado</label><div class="mx-only"><div class="filter-sep">Capas de México</div><label for="stateMetric">Datos por estado (México)</label><select id="stateMetric"><option value="cenapred" selected>Eventos CENAPRED</option><option value="conafor">Incendios CONAFOR</option><option value="poblacion">Población 2020</option><option value="sequia">Sequía D1–D4</option><option value="declaratorias">Declaratorias</option><option value="sismos">Sismos USGS</option><option value="">Solo límites</option></select><label class="check" style="--c:#3f6b53"><input type="checkbox" id="municipalitiesLayer"><i class="dot"></i>Municipios de México</label><label for="muniMetric">Color de municipios</label><select id="muniMetric" disabled><option value="sequia" selected>Sequía (CONAGUA)</option><option value="poblacion">Población 2020 (INEGI)</option><option value="conafor">Incendios (CONAFOR)</option></select><label class="check" style="--c:#e67e22"><input type="checkbox" id="cenapredLayer"><i class="dot"></i>Eventos CENAPRED</label><label class="check" style="--c:#2980b9"><input type="checkbox" id="declaratoriasLayer"><i class="dot"></i>Declaratorias de Protección Civil</label><label class="check" style="--c:#c0392b"><input type="checkbox" id="sismosLayer"><i class="dot"></i>Sismos USGS (M ≥ 5)</label></div>
+
+<div class="scale"><span>Color menor</span><div class="gradient"></div><span>Color mayor</span></div><p class="hint">El color representa la primera variable; la altura del país en 3D y el grosor del borde en 2D representan la segunda. Al seleccionar un país, el resto se atenúa para resaltar solo su territorio.</p><div id="muniLegend" class="muni-legend" hidden><b>Sequía</b><span><i style="background:#dcebdd"></i>Sin sequía</span><span><i style="background:#fee08b"></i>D0</span><span><i style="background:#fdae61"></i>D1</span><span><i style="background:#f46d43"></i>D2</span><span><i style="background:#d73027"></i>D3</span><span><i style="background:#7f1d1d"></i>D4</span></div></div></details>
+</main><footer><span id="status" aria-live="polite">Cargando datos…</span><span>2000–2025 · Datos mundiales y de México</span></footer>
+
+<dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle"><div class="dt-head"><div><small>INFORMACIÓN DETALLADA DEL PAÍS</small><h2 id="detailTitle">—</h2><p id="detailSubtitle" class="hint"></p></div><button type="button" data-close-dialog="detailDialog" aria-label="Cerrar información detallada">×</button></div><div class="dt-body"><div class="dt-full"><h3>Totales del filtro activo</h3><div id="detailCards" class="dt-cards"></div><p class="hint" id="detailCoverage"></p></div><div class="dt-grid"><div class="dt-col"><h3>Datos generales</h3><div id="detailContext"></div><h3>Indicadores de impacto</h3><div id="detailIndicators"></div></div><div class="dt-col"><h3>Posición en el ranking</h3><p id="detailRanking" class="hint"></p><h3>Desastres por tipo</h3><div id="detailBars" class="dt-bars"></div></div><div class="dt-col"><h3>Evolución anual</h3><div class="charthead"><select id="modalTrendMetric" aria-label="Métrica de la evolución anual"></select></div><svg id="modalTrend" viewBox="0 0 340 130" role="img" aria-label="Gráfica de la evolución anual"></svg></div></div></div><div class="dt-foot"><button type="button" data-close-dialog="detailDialog">Cerrar</button></div></dialog>
+
+<dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="dt-head"><h2 id="helpTitle">Cómo usar ATLAS</h2><button type="button" data-close-dialog="helpDialog" aria-label="Cerrar guía">×</button></div><ol class="help-list"><li><b>Elige un país.</b> Haz clic en el globo o en el mapa 2D, usa “Buscar país” o elige un nombre en el ranking.</li><li><b>Ajusta qué quieres ver.</b> En “Filtros, colores y capas” cambia el periodo, el tipo de desastre y la región. El mapa y el panel se actualizan solos.</li><li><b>Lee el color y la altura.</b> Verde significa valores bajos y rojo, altos. En 3D la altura del país y en 2D el grosor del borde muestran una segunda variable.</li><li><b>Abre el detalle.</b> La tarjeta que aparece al elegir un país tiene un botón “Ver información detallada” con todos los indicadores y gráficas.</li><li><b>Explora México.</b> El botón “México” muestra estados, municipios y fuentes nacionales; “Restablecer” vuelve al mundo.</li><li><b>Exporta y explora el mundo.</b> El botón “CSV” descarga los datos del filtro activo; activa “Sismos globales USGS (M ≥ 6)” para ver los terremotos del planeta.</li></ol><p class="hint">Los totales son mínimos reportados: EM-DAT no registra todos los desastres ni todos los impactos.</p><div class="dt-foot"><button type="button" data-close-dialog="helpDialog">Entendido</button></div></dialog>
+<script src="libs/globe.gl.min.js"></script><script src="libs/d3.min.js"></script>
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('status').textContent = 'Abre la aplicación con iniciar.bat o servir.py; no hagas doble clic en index.html.';
+  }
+</script>
+<script type="module" src="js/main.js?v=5"></script></body></html>

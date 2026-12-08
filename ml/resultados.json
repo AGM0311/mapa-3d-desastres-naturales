@@ -1,0 +1,38 @@
+{
+  "clasificacion": [
+    {
+      "modelo": "xgboost",
+      "f1_macro_cv_media": 0.4086,
+      "f1_macro_cv_desv": 0.0225,
+      "accuracy": 0.5514,
+      "f1_macro": 0.4211,
+      "f1_weighted": 0.5246
+    },
+    {
+      "modelo": "red_neuronal",
+      "f1_macro_cv_media": 0.3767,
+      "f1_macro_cv_desv": 0.0236,
+      "accuracy": 0.5514,
+      "f1_macro": 0.3924,
+      "f1_weighted": 0.523
+    }
+  ],
+  "regresion": [
+    {
+      "modelo": "xgboost",
+      "r2_cv_media": 0.302,
+      "r2_cv_desv": 0.073,
+      "r2": 0.3164,
+      "rmse": 2.33,
+      "mae": 1.829
+    },
+    {
+      "modelo": "red_neuronal",
+      "r2_cv_media": 0.2857,
+      "r2_cv_desv": 0.0699,
+      "r2": 0.3085,
+      "rmse": 2.344,
+      "mae": 1.838
+    }
+  ]
+}

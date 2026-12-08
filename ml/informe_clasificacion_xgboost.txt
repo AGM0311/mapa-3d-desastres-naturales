@@ -1,0 +1,17 @@
+                             precision    recall  f1-score   support
+
+        Actividad volcánica      0.333     0.038     0.069        26
+                   Epidemia      0.687     0.605     0.643       152
+          Incendio forestal      0.250     0.033     0.058        61
+                Infestación      0.750     0.857     0.800         7
+                 Inundación      0.558     0.766     0.645       517
+Movimiento en masa (húmedo)      0.454     0.530     0.489        83
+    Otros desastres (raros)      0.000     0.000     0.000         6
+                     Sequía      0.701     0.660     0.680       103
+        Temperatura extrema      0.697     0.615     0.654       135
+                  Terremoto      0.324     0.118     0.173       102
+                   Tormenta      0.436     0.408     0.422       326
+
+                   accuracy                          0.551      1518
+                  macro avg      0.472     0.421     0.421      1518
+               weighted avg      0.528     0.551     0.525      1518

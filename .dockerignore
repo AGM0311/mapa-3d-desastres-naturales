@@ -1,0 +1,23 @@
+# Archivos que NO se incluyen en la imagen de Docker (solo se copia lo
+# necesario para ejecutar la app: servir.py, index.html, style.css, js/,
+# data/ y libs/).
+
+reports/
+fuentes/
+ml/
+scripts/
+tests/
+docs/
+__pycache__/
+*.pyc
+.git/
+.DS_Store
+*.zip
+README*.md
+package.json
+requirements.txt
+iniciar.bat
+iniciar.command
+Dockerfile
+docker-compose.yml
+.dockerignore

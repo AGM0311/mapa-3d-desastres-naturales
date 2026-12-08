@@ -1,0 +1,17 @@
+# Dependencias para el análisis, el preprocesamiento y los modelos de ML.
+# La aplicación web (index.html + js/) NO requiere ninguna de estas: funciona
+# solo con el servidor local `python servir.py` y las librerías de libs/.
+#
+# Instalación:
+#   pip install -r requirements.txt
+#
+# Nota macOS: xgboost necesita el runtime OpenMP (libomp). Se instala con
+#   brew install libomp
+# o colocando libomp.dylib junto a libxgboost.dylib (ver ml/README.md).
+
+pandas==2.2.3
+numpy==2.0.2
+scikit-learn==1.5.2
+xgboost==2.1.4
+matplotlib==3.9.4
+joblib==1.4.2
